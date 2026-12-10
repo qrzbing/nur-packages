@@ -22,6 +22,7 @@ in
   audiveris = pkgs.callPackage ./pkgs/audiveris { };
   lanxin = pkgs.callPackage ./pkgs/lanxin { };
   musescore = pkgs.callPackage ./pkgs/musescore { };
+  paseo = pkgs.callPackage ./pkgs/paseo { };
   sam-toki-mouse-cursors = pkgs.callPackage ./pkgs/sam-toki-mouse-cursors {
     source = sources.sam-toki-mouse-cursors;
   };
