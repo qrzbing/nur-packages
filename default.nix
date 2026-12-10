@@ -19,6 +19,7 @@ in
   nixosModules = import ./nixos-modules; # NixOS modules
   overlays = import ./overlays; # nixpkgs overlays
 
+  ast-grep-skills = pkgs.callPackage ./pkgs/ast-grep-skills { };
   audiveris = pkgs.callPackage ./pkgs/audiveris { };
   burpsuite-mcp-proxy = pkgs.callPackage ./pkgs/burpsuite-mcp-proxy { };
   lanxin = pkgs.callPackage ./pkgs/lanxin { };
