@@ -29,6 +29,21 @@
         },
         "version": "10.01"
     },
+    "star-rail-grub-theme-firefly-cn": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "star-rail-grub-theme-firefly-cn",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-YPpxLB/Nr+rBUUHG7+uhIK6S1iO4qvgTm0afo9b3vEQ=",
+            "type": "url",
+            "url": "https://github.com/voidlhf/StarRailGrubThemes/releases/download/20261121-044459/Firefly_cn.tar.gz"
+        },
+        "version": "20261121-044459"
+    },
     "winc": {
         "cargoLock": null,
         "date": null,

@@ -22,6 +22,14 @@
       sha256 = "sha256-zu34CQtDjV2Cp2+V6o6YjKMxzpIygepFFNWfVXv1hG0=";
     };
   };
+  star-rail-grub-theme-firefly-cn = {
+    pname = "star-rail-grub-theme-firefly-cn";
+    version = "20261121-044459";
+    src = fetchurl {
+      url = "https://github.com/voidlhf/StarRailGrubThemes/releases/download/20261121-044459/Firefly_cn.tar.gz";
+      sha256 = "sha256-YPpxLB/Nr+rBUUHG7+uhIK6S1iO4qvgTm0afo9b3vEQ=";
+    };
+  };
   winc = {
     pname = "winc";
     version = "0.2.991";

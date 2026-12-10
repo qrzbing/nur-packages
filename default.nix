@@ -35,6 +35,9 @@ in
   sam-toki-mouse-cursors = pkgs.callPackage ./pkgs/sam-toki-mouse-cursors {
     source = sources.sam-toki-mouse-cursors;
   };
+  star-rail-grub-theme-firefly-cn = pkgs.callPackage ./pkgs/star-rail-grub-theme-firefly-cn {
+    source = sources.star-rail-grub-theme-firefly-cn;
+  };
   tiny-dlna = pkgs.callPackage ./pkgs/tiny-dlna { };
   vmware-mcp = pkgs.callPackage ./pkgs/vmware-mcp { };
   winc = pkgs.callPackage ./pkgs/winc {
