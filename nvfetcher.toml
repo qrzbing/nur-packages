@@ -1,3 +1,9 @@
+[opentrace]
+src.github = "Archeb/opentrace"
+src.use_latest_release = true
+src.prefix = "v"
+fetch.url = "https://github.com/Archeb/opentrace/releases/download/v$ver/linux-x64.tar.gz"
+
 [sam-toki-mouse-cursors]
 src.github = "SamToki/Sam-Toki-Mouse-Cursors"
 src.use_latest_release = true

@@ -6,6 +6,14 @@
   dockerTools,
 }:
 {
+  opentrace = {
+    pname = "opentrace";
+    version = "1.5.2";
+    src = fetchurl {
+      url = "https://github.com/Archeb/opentrace/releases/download/v1.5.2/linux-x64.tar.gz";
+      sha256 = "sha256-XFxokaj4yD44w8qmGFic93OdJmWt4lD8Xg1TlNKy9nI=";
+    };
+  };
   sam-toki-mouse-cursors = {
     pname = "sam-toki-mouse-cursors";
     version = "10.01";

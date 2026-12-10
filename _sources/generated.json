@@ -1,4 +1,19 @@
 {
+    "opentrace": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "opentrace",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-XFxokaj4yD44w8qmGFic93OdJmWt4lD8Xg1TlNKy9nI=",
+            "type": "url",
+            "url": "https://github.com/Archeb/opentrace/releases/download/v1.5.2/linux-x64.tar.gz"
+        },
+        "version": "1.5.2"
+    },
     "sam-toki-mouse-cursors": {
         "cargoLock": null,
         "date": null,
