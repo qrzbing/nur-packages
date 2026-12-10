@@ -22,6 +22,7 @@ in
   ast-grep-skills = pkgs.callPackage ./pkgs/ast-grep-skills { };
   audiveris = pkgs.callPackage ./pkgs/audiveris { };
   burpsuite-mcp-proxy = pkgs.callPackage ./pkgs/burpsuite-mcp-proxy { };
+  ida-no-mcp = pkgs.callPackage ./pkgs/ida-no-mcp { };
   lanxin = pkgs.callPackage ./pkgs/lanxin { };
   musescore = pkgs.callPackage ./pkgs/musescore { };
   opentrace = pkgs.callPackage ./pkgs/opentrace {
