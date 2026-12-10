@@ -41,15 +41,22 @@
    ```
    - 若**无变化**：直接进入第 2 步。
    - 若**有变化**：
-     1. 跑一遍求值冒烟（确认 `default.nix` 和 `ci.nix` 在新 nixpkgs 下都能正常求值）：
+     1. 跑一遍求值冒烟（强制对全部包的 `drvPath` 及 `ci.nix` 求值，以尽早暴露 `broken` 依赖等上游破坏性变更）：
         ```bash
-        ./scripts/check-updates --json >/dev/null
+        nix-instantiate --eval --strict --expr '
+          let
+            set = import ./scripts/eval-pkgs.nix {};
+            isReserved = n: n == "lib" || n == "overlays" || n == "nixosModules";
+            isDrv = v: builtins.isAttrs v && (v.type or null) == "derivation";
+            names = builtins.filter (n: !isReserved n && isDrv set.${n}) (builtins.attrNames set);
+          in builtins.map (n: set.${n}.drvPath) names
+        ' >/dev/null
         nix-instantiate --eval --strict --expr '
           let
             lock = builtins.fromJSON (builtins.readFile ./flake.lock);
             pkgs = import (builtins.fetchTree lock.nodes.nixpkgs.locked) {};
           in builtins.length (import ./ci.nix { inherit pkgs; }).buildPkgs
-        '
+        ' >/dev/null
         ```
      2. 若新 nixpkgs 引入破坏性变更导致求值报错，深入排查并修复（包修复单独提交）；实在无法解决时回滚 `git checkout -- flake.lock`，在报告中记录原因并继续用旧 `flake.lock` 检查包更新。
      3. 求值正常则提交并推送：
