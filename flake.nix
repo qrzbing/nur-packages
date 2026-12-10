@@ -23,6 +23,26 @@
       packages = forAllSystems (
         system: nixpkgs.lib.filterAttrs (_: v: nixpkgs.lib.isDerivation v) self.legacyPackages.${system}
       );
+      devShells = forAllSystems (
+        system:
+        let
+          pkgs = import nixpkgs { inherit system; };
+        in
+        {
+          default = pkgs.mkShellNoCC {
+            packages = with pkgs; [
+              curl
+              dpkg
+              git
+              jq
+              just
+              nix-update
+              nvfetcher
+              python3
+            ];
+          };
+        }
+      );
       nixosModules = import ./nixos-modules;
     };
 }
