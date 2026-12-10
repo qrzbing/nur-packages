@@ -13,5 +13,20 @@
             "url": "https://github.com/SamToki/Sam-Toki-Mouse-Cursors/releases/download/v10.01/STMC.zip"
         },
         "version": "10.01"
+    },
+    "winc": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "winc",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-zh6d4JptBTSJqJL70vAStBwF1st7H2yYQRSVKUlp+Kg=",
+            "type": "url",
+            "url": "https://github.com/DEEIX-AI/Winc/releases/download/v0.2.991/Winc-0.2.991-linux-x64.deb"
+        },
+        "version": "0.2.991"
     }
 }

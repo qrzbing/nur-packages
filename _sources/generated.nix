@@ -14,4 +14,12 @@
       sha256 = "sha256-zu34CQtDjV2Cp2+V6o6YjKMxzpIygepFFNWfVXv1hG0=";
     };
   };
+  winc = {
+    pname = "winc";
+    version = "0.2.991";
+    src = fetchurl {
+      url = "https://github.com/DEEIX-AI/Winc/releases/download/v0.2.991/Winc-0.2.991-linux-x64.deb";
+      sha256 = "sha256-zh6d4JptBTSJqJL70vAStBwF1st7H2yYQRSVKUlp+Kg=";
+    };
+  };
 }

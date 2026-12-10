@@ -3,3 +3,9 @@ src.github = "SamToki/Sam-Toki-Mouse-Cursors"
 src.use_latest_release = true
 src.prefix = "v"
 fetch.url = "https://github.com/SamToki/Sam-Toki-Mouse-Cursors/releases/download/v$ver/STMC.zip"
+
+[winc]
+src.github = "DEEIX-AI/Winc"
+src.use_latest_release = true
+src.prefix = "v"
+fetch.url = "https://github.com/DEEIX-AI/Winc/releases/download/v$ver/Winc-$ver-linux-x64.deb"

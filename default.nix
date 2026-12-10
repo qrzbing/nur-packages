@@ -25,5 +25,8 @@ in
   sam-toki-mouse-cursors = pkgs.callPackage ./pkgs/sam-toki-mouse-cursors {
     source = sources.sam-toki-mouse-cursors;
   };
+  winc = pkgs.callPackage ./pkgs/winc {
+    source = sources.winc;
+  };
   # ...
 }
