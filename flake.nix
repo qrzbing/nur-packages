@@ -12,7 +12,11 @@
         import ./default.nix {
           pkgs = import nixpkgs {
             inherit system;
-            config.allowUnfree = true;
+            config = {
+              allowUnfree = true;
+              # Lanxin's bundled libcef.so and its Fcitx GTK2 IM module still require GTK2.
+              problems.handlers."gtk+".broken = "ignore";
+            };
           };
         }
       );

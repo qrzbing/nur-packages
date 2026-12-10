@@ -19,6 +19,7 @@
   systemd,
   libglvnd,
   mesa,
+  fcitx5-gtk,
   gtk2,
   gtk3,
   gdk-pixbuf,
@@ -51,6 +52,11 @@ let
     url = "https://cdn-lxs3.b.qianxin.com/lxpmcpublic/5fb7c35e-cbd1-4e26-8d65-80cdd39da5f4.deb";
     hash = "sha256-aa56XYwp/leJUIq2JHLDFLoSAjQZ/yRdUrR+rq5fpHc=";
   };
+
+  # Bundle the GTK2 Fcitx5 IM module directly so Lanxin's GTK2 CEF UI never
+  # falls back to XIM (which drops/splits preedit characters) even when
+  # Home Manager skips generating gtk2-immodule.cache due to gtk2.meta.broken.
+  fcitx5Gtk2 = fcitx5-gtk.override { withGTK2 = true; };
 in
 stdenv.mkDerivation {
   pname = "lanxin";
@@ -165,8 +171,13 @@ stdenv.mkDerivation {
   ];
 
   postFixup = ''
+    GTK_PATH="${fcitx5Gtk2}/lib/gtk-2.0" \
+      ${lib.getExe' gtk2.dev "gtk-query-immodules-2.0"} \
+      > "$out/opt/lanxin/immodules.cache"
+
     wrapProgram $out/opt/lanxin/bin/lanxin \
       --set GTK_IM_MODULE fcitx \
+      --set GTK_IM_MODULE_FILE "$out/opt/lanxin/immodules.cache" \
       --prefix LD_LIBRARY_PATH : "${
         lib.makeLibraryPath [
           systemd
