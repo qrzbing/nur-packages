@@ -31,6 +31,7 @@ in
     source = sources.sam-toki-mouse-cursors;
   };
   tiny-dlna = pkgs.callPackage ./pkgs/tiny-dlna { };
+  vmware-mcp = pkgs.callPackage ./pkgs/vmware-mcp { };
   winc = pkgs.callPackage ./pkgs/winc {
     source = sources.winc;
   };
