@@ -24,6 +24,7 @@ in
   burpsuite-mcp-proxy = pkgs.callPackage ./pkgs/burpsuite-mcp-proxy { };
   ida-no-mcp = pkgs.callPackage ./pkgs/ida-no-mcp { };
   lanxin = pkgs.callPackage ./pkgs/lanxin { };
+  mattpocock-skills = pkgs.callPackage ./pkgs/mattpocock-skills { };
   musescore = pkgs.callPackage ./pkgs/musescore { };
   opentrace = pkgs.callPackage ./pkgs/opentrace {
     source = sources.opentrace;
