@@ -8,10 +8,10 @@
 {
   sam-toki-mouse-cursors = {
     pname = "sam-toki-mouse-cursors";
-    version = "10.00";
+    version = "10.01";
     src = fetchurl {
-      url = "https://github.com/SamToki/Sam-Toki-Mouse-Cursors/releases/download/v10.00/STMC.zip";
-      sha256 = "sha256-9pKe2/LpBTO2HrWXm/QfdKfeCnwMyplfutRMB/0TRnw=";
+      url = "https://github.com/SamToki/Sam-Toki-Mouse-Cursors/releases/download/v10.01/STMC.zip";
+      sha256 = "sha256-zu34CQtDjV2Cp2+V6o6YjKMxzpIygepFFNWfVXv1hG0=";
     };
   };
 }
