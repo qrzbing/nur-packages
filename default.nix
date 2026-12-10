@@ -20,6 +20,7 @@ in
   overlays = import ./overlays; # nixpkgs overlays
 
   audiveris = pkgs.callPackage ./pkgs/audiveris { };
+  burpsuite-mcp-proxy = pkgs.callPackage ./pkgs/burpsuite-mcp-proxy { };
   lanxin = pkgs.callPackage ./pkgs/lanxin { };
   musescore = pkgs.callPackage ./pkgs/musescore { };
   opentrace = pkgs.callPackage ./pkgs/opentrace {
