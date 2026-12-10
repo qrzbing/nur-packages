@@ -1,0 +1,5 @@
+[sam-toki-mouse-cursors]
+src.github = "SamToki/Sam-Toki-Mouse-Cursors"
+src.use_latest_release = true
+src.prefix = "v"
+fetch.url = "https://github.com/SamToki/Sam-Toki-Mouse-Cursors/releases/download/v$ver/STMC.zip"

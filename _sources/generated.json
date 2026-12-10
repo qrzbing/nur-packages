@@ -1,0 +1,17 @@
+{
+    "sam-toki-mouse-cursors": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "sam-toki-mouse-cursors",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-9pKe2/LpBTO2HrWXm/QfdKfeCnwMyplfutRMB/0TRnw=",
+            "type": "url",
+            "url": "https://github.com/SamToki/Sam-Toki-Mouse-Cursors/releases/download/v10.00/STMC.zip"
+        },
+        "version": "10.00"
+    }
+}

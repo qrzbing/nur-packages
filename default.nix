@@ -10,6 +10,9 @@
   pkgs ? import <nixpkgs> { },
 }:
 
+let
+  sources = pkgs.callPackage ./_sources/generated.nix { };
+in
 {
   # The `lib`, `nixosModules`, and `overlays` names are special
   lib = import ./lib { inherit pkgs; }; # functions
@@ -19,6 +22,8 @@
   audiveris = pkgs.callPackage ./pkgs/audiveris { };
   lanxin = pkgs.callPackage ./pkgs/lanxin { };
   musescore = pkgs.callPackage ./pkgs/musescore { };
-  sam-toki-mouse-cursors = pkgs.callPackage ./pkgs/sam-toki-mouse-cursors { };
+  sam-toki-mouse-cursors = pkgs.callPackage ./pkgs/sam-toki-mouse-cursors {
+    source = sources.sam-toki-mouse-cursors;
+  };
   # ...
 }

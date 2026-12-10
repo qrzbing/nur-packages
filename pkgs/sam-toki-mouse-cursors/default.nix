@@ -1,7 +1,7 @@
 {
-  fetchurl,
   hyprcursor,
   lib,
+  source,
   stdenvNoCC,
   unzip,
   win2xcur,
@@ -204,13 +204,7 @@ let
     '';
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
-  pname = "sam-toki-mouse-cursors";
-  version = "10.00";
-
-  src = fetchurl {
-    url = "https://github.com/SamToki/Sam-Toki-Mouse-Cursors/releases/download/v${finalAttrs.version}/STMC.zip";
-    hash = "sha256-9pKe2/LpBTO2HrWXm/QfdKfeCnwMyplfutRMB/0TRnw=";
-  };
+  inherit (source) pname version src;
 
   dontUnpack = true;
   strictDeps = true;
