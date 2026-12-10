@@ -37,7 +37,9 @@
               jq
               just
               nix-update
+              nodejs_22
               nvfetcher
+              prefetch-npm-deps
               python3
             ];
           };
