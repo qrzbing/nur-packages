@@ -23,7 +23,7 @@ buildNpmPackage {
   };
 
   nodejs = nodejs_22;
-  npmDepsHash = "sha256-D2nhNz1/ruf+DbBsOK2kVSTJTtjVq0YxbldrQmne9jY=";
+  npmDepsHash = "sha256-y6zXklTkhmKu/E4ko75aJNxh3A1HQHx5OhTEj8jyMFA=";
   npmInstallFlags = [ "--omit=dev" ];
   npmRebuildFlags = [ "--ignore-scripts" ];
   dontNpmBuild = true;
