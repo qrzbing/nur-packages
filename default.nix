@@ -31,6 +31,7 @@ in
   };
   paseo = pkgs.callPackage ./pkgs/paseo { };
   ponytail-skills = pkgs.callPackage ./pkgs/ponytail-skills { };
+  quartz = pkgs.callPackage ./pkgs/quartz { };
   qylock = pkgs.callPackage ./pkgs/qylock { };
   reverse-skills = pkgs.callPackage ./pkgs/reverse-skills { };
   sam-toki-mouse-cursors = pkgs.callPackage ./pkgs/sam-toki-mouse-cursors {
