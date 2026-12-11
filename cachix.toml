@@ -5,6 +5,7 @@ packages = [
   "burpsuite-mcp-proxy",
   "musescore",
   "paseo",
+  "quartz",
   "sam-toki-mouse-cursors",
   "tiny-dlna",
 ]
