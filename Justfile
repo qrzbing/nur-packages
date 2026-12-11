@@ -12,3 +12,6 @@ update-pkg package:
 
 verify-pkg package:
     ./scripts/verify-pkg {{package}}
+
+push-cachix *args:
+    ./scripts/push-cachix {{args}}

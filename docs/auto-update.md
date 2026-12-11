@@ -8,6 +8,7 @@
 2. **原子提交、直推 `main`**：每个包的更新或修复单独一个 commit（仿 nixpkgs 风格），验证通过即推送到 `origin/main`，绝不把多个包的更新混在同一个 commit 中。
 3. **验证只保“更新正常”**：以 `./scripts/verify-pkg` 为准（求值、`ci.nix` 校验、`nix-build` 及已有 `doInstallCheck`、基础产物与入口自检），不为单个软件额外编写重型功能测试。
 4. **能修深究、修不好干净跳过**：常规故障直接修，复杂故障深入研究后修；禁止删测试或掩盖缺库来凑通过；确认修不好时必须完全还原该包改动并跳过，绝不阻塞其余包。
+5. **白名单缓存推送、不阻塞主流程**：Cachix 缓存名与白名单集中在 [cachix.toml](../cachix.toml)（目标 `honkai.cachix.org`），仅在提交并推送 `origin/main` 成功后通过 `./scripts/push-cachix` 执行。若 Cachix 网络或凭证异常，绝不回滚已提交的包更新，仅在报告中如实记录。
 
 ---
 
@@ -65,6 +66,7 @@
         git commit -m "general: update flake.lock"
         git fetch origin && git rebase origin/main && git push origin HEAD:main
         ```
+        并标记 `flake_lock_updated = true`（不要在此处立刻重推全部缓存，先继续执行第 2–4 步，避免先推旧版再升新版导致重复编译；待所有单包更新完成后再统一在第 5 步刷新白名单缓存）。
 
 ### 2. 扫描待更新包
 
@@ -75,7 +77,8 @@
 ```
 
 返回字段包含 `outdated`、`up_to_date`、`skipped`、`errors`：
-- 若 `outdated` 和 `errors` **均为空**（且第 1 步无失败）：直接输出最终报告结束，不再做无谓构建。
+- 若 `outdated` 和 `errors` **均为空**且第 1 步 `flake.lock` **无变化**（且无失败）：直接输出最终报告结束，不再做无谓构建。
+- 若 `outdated` 和 `errors` **均为空**但 `flake_lock_updated = true`：直接跳到第 5 步刷新 Cachix 白名单缓存后输出报告。
 - 否则按包名顺序**逐包处理** `outdated` 和 `errors`，处理完一个（提交推送或彻底回滚）再进入下一个。
 
 ### 3. 单包更新、验证与排错闭环
@@ -154,9 +157,30 @@ git push origin HEAD:main
 
 > 若 `git push` 因远端被并发推送拒绝，重新 `git fetch origin && git rebase origin/main` 后重试推送（最多重试 2 次；若出现冲突且无法无损解决，停止推送并在报告中说明）。
 
-### 5. 最终汇报格式
+远端推送成功后，立刻对该包执行 Cachix 推送：
 
-每次定时执行结束时，输出一份简洁清晰的三段式中文报告：
+```bash
+./scripts/push-cachix <pkg>
+```
+
+- 若 `<pkg>` 在 [cachix.toml](../cachix.toml) 白名单中，会直接复用 `verify-pkg` 刚建好的本地 `/nix/store` 产物推送至 `honkai`（零重复编译）；
+- 若不在白名单中，脚本会自动跳过并返回 `0`；
+- 若推送因网络或凭证失败，**不要回滚**刚才已推送的 git commit，在报告中记录失败原因后继续下一个包。
+
+### 5. `flake.lock` 更新后的白名单缓存刷新
+
+若第 1 步提交并推送了新的 `flake.lock`（`flake_lock_updated = true`），在全部单包更新处理结束后执行一次全量白名单推送：
+
+```bash
+./scripts/push-cachix
+```
+
+- 该命令会按新 `flake.lock` 逐一构建并推送 [cachix.toml](../cachix.toml) 中的全部白名单包（第 4 步已经推送过的新版本包会直接命中本地 store 且被 Cachix 自动跳过）；
+- 单个包构建或推送失败不会中断其余包，失败项如实写入最终报告即可。
+
+### 6. 最终汇报格式
+
+每次定时执行结束时，输出一份简洁清晰的中文报告：
 
 ```markdown
 ## 每日 NUR 自动更新报告 (YYYY-MM-DD)
@@ -164,6 +188,11 @@ git push origin HEAD:main
 ### 已更新并推送
 - `general`: update `flake.lock` (`<short-sha>`)
 - `pkg-a`: `1.0.0 -> 1.1.0` (`<short-sha>`) — （若有额外修复，一句话说明）
+
+### Cachix 缓存推送 (`honkai`)
+- 已推送：`pkg-a`、`pkg-b`（若本次无推送则写“无”）
+- 跳过（非白名单）：`pkg-c`
+- 推送失败：（无则省略）
 
 ### 无需更新
 - 共 N 个包已是最新：`pkg-b`、`pkg-c`（以及被 `skipUpdate` 跳过的包，如有）

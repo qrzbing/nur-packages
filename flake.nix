@@ -31,6 +31,7 @@
         {
           default = pkgs.mkShellNoCC {
             packages = with pkgs; [
+              cachix
               curl
               dpkg
               git

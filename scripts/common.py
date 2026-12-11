@@ -13,6 +13,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 EVAL_NIX = REPO_ROOT / "scripts" / "eval-pkgs.nix"
 NVFETCHER_TOML = REPO_ROOT / "nvfetcher.toml"
+CACHIX_TOML = REPO_ROOT / "cachix.toml"
 SOURCES_DIR = REPO_ROOT / "_sources"
 FLAKE_LOCK = REPO_ROOT / "flake.lock"
 
