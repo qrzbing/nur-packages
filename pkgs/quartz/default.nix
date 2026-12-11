@@ -42,6 +42,12 @@ buildNpmPackage (finalAttrs: {
     stdenv.cc.cc.lib
   ];
 
+  disallowedReferences = [
+    finalAttrs.npmDeps
+    node-gyp
+    python3
+  ];
+
   # Allow running `quartz` globally from any Markdown/Obsidian directory by
   # resolving Quartz's own static files, build entrypoints, and host node_modules
   # from QUARTZ_HOME while keeping user configs, plugins, cache, and output in cwd.
@@ -236,6 +242,10 @@ const { parseMarkdown, processHtml } = await import(cacheFile)'
     install -Dm644 ${./esm-resolve-hook.mjs} "$out/lib/quartz/esm-resolve-hook.mjs"
     # Remove unused musl optional native prebuilds on glibc Linux.
     rm -rf "$out/lib/quartz/node_modules"/*musl* "$out/lib/quartz/node_modules"/@*/*musl*
+    # Keep only the compiled sharp .node addon; node-gyp's config.gypi and
+    # Makefiles embed build-only paths (npmDeps, node-gyp, python3, -dev libs).
+    find "$out/lib/quartz/node_modules/sharp/src/build" -mindepth 1 -maxdepth 1 ! -name Release -exec rm -rf {} +
+    find "$out/lib/quartz/node_modules/sharp/src/build/Release" -mindepth 1 -maxdepth 1 ! -name '*.node' -exec rm -rf {} +
 
     # Patch bundled @quartz-community plugins that hardcode relative "quartz" paths
     # so static assets resolve from QUARTZ_HOME and font cache stays writable.
