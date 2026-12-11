@@ -1,7 +1,7 @@
 {
   lib,
   buildNpmPackage,
-  nodejs_22,
+  nodejs,
   python3,
   libuv,
   stdenv,
@@ -22,7 +22,7 @@ buildNpmPackage {
     ];
   };
 
-  nodejs = nodejs_22;
+  inherit nodejs;
   npmDepsHash = "sha256-y6zXklTkhmKu/E4ko75aJNxh3A1HQHx5OhTEj8jyMFA=";
   npmInstallFlags = [ "--omit=dev" ];
   npmRebuildFlags = [ "--ignore-scripts" ];
@@ -53,10 +53,10 @@ buildNpmPackage {
     mkdir -p $out/lib/paseo $out/bin
     cp -r node_modules package.json $out/lib/paseo/
     patchShebangs --build $out/lib/paseo
-    makeWrapper ${nodejs_22}/bin/node $out/bin/paseo \
+    makeWrapper ${nodejs}/bin/node $out/bin/paseo \
       --add-flags "$out/lib/paseo/node_modules/@getpaseo/cli/bin/paseo" \
       --set NODE_PATH "$out/lib/paseo/node_modules"
-    makeWrapper ${nodejs_22}/bin/node $out/bin/paseo-server \
+    makeWrapper ${nodejs}/bin/node $out/bin/paseo-server \
       --add-flags "$out/lib/paseo/node_modules/@getpaseo/server/dist/scripts/supervisor-entrypoint.js" \
       --set PASEO_NODE_ENV production
     runHook postInstall

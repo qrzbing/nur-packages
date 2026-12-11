@@ -92,7 +92,7 @@ if not hash_match:
     sys.exit(f"Failed to parse npmDepsHash from {default_nix_path}")
 current_hash = hash_match.group(1)
 
-npm_bin = ensure_tool("npm", "nodejs_22")
+npm_bin = ensure_tool("npm", "nodejs")
 prefetch_bin = ensure_tool("prefetch-npm-deps", "prefetch-npm-deps")
 
 with tempfile.TemporaryDirectory(prefix="nur-paseo-update-") as tmp:

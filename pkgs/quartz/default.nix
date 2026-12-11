@@ -3,7 +3,7 @@
   stdenv,
   buildNpmPackage,
   fetchFromGitHub,
-  nodejs_22,
+  nodejs,
   node-gyp,
   python3,
   pkg-config,
@@ -24,7 +24,7 @@ buildNpmPackage (finalAttrs: {
     hash = "sha256-LVMfNC1w8eNca90nHdqAl8hROam492uagFAs78IlMN0=";
   };
 
-  nodejs = nodejs_22;
+  inherit nodejs;
   npmDepsHash = "sha256-uDULbPX76Ig9p0z7D9BQ0ihWNKVXdWyC0+d49gWdNF8=";
   npmRebuildFlags = [ "--ignore-scripts" ];
   dontNpmBuild = true;
@@ -212,7 +212,7 @@ const { parseMarkdown, processHtml } = await import(cacheFile)'
       cd node_modules/sharp
       NODE_PATH="$PWD/..:${node-gyp}/lib/node_modules" \
         SHARP_FORCE_GLOBAL_LIBVIPS=1 \
-        npm_config_nodedir="${nodejs_22}" \
+        npm_config_nodedir="${nodejs}" \
         node install/build.js
     )
     runHook postBuild
@@ -256,7 +256,7 @@ const { parseMarkdown, processHtml } = await import(cacheFile)'
 
     patchShebangs --build "$out/lib/quartz"
 
-    makeWrapper "${nodejs_22}/bin/node" "$out/bin/quartz" \
+    makeWrapper "${nodejs}/bin/node" "$out/bin/quartz" \
       --add-flags "--no-deprecation" \
       --add-flags "$out/lib/quartz/quartz/bootstrap-cli.mjs" \
       --set QUARTZ_HOME "$out/lib/quartz" \
@@ -264,7 +264,7 @@ const { parseMarkdown, processHtml } = await import(cacheFile)'
       --set NODE_OPTIONS "--import=$out/lib/quartz/esm-resolve-hook.mjs" \
       --prefix PATH : "${
         lib.makeBinPath [
-          nodejs_22
+          nodejs
           git
         ]
       }"
@@ -278,7 +278,7 @@ const { parseMarkdown, processHtml } = await import(cacheFile)'
     tmp="$(mktemp -d)"
     (cd "$tmp" && test "$("$out/bin/quartz" --version)" = "${finalAttrs.version}")
     QUARTZ_HOME="$out/lib/quartz" \
-      "${nodejs_22}/bin/node" --import="$out/lib/quartz/esm-resolve-hook.mjs" \
+      "${nodejs}/bin/node" --import="$out/lib/quartz/esm-resolve-hook.mjs" \
       -e 'import("sharp").then((s) => { if (!s.default.versions.vips) process.exit(1); })'
     rm -rf "$tmp"
     runHook postInstallCheck
