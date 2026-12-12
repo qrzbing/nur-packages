@@ -56,6 +56,7 @@ stdenvNoCC.mkDerivation {
   meta = {
     description = "Reverse engineering agent skills collection";
     homepage = "https://github.com/P4nda0s/reverse-skills";
+    license = lib.licenses.unfree;
     platforms = lib.platforms.all;
   };
 }

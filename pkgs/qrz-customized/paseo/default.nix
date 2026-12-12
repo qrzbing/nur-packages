@@ -92,6 +92,7 @@ buildNpmPackage {
     description = "Paseo CLI and daemon from the official npm release";
     homepage = "https://paseo.sh";
     license = lib.licenses.asl20;
+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
     mainProgram = "paseo";
     platforms = [ "x86_64-linux" ];
   };

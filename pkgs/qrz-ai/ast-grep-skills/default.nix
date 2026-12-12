@@ -46,6 +46,7 @@ stdenvNoCC.mkDerivation {
   meta = {
     description = "Agent skills for ast-grep";
     homepage = "https://github.com/ast-grep/agent-skill";
+    license = lib.licenses.unfree;
     platforms = lib.platforms.all;
   };
 }

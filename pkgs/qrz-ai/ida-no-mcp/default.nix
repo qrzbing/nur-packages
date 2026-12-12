@@ -56,6 +56,7 @@ stdenvNoCC.mkDerivation {
   meta = {
     description = "IDA Pro export plugin and AI reverse-engineering instructions without MCP";
     homepage = "https://github.com/P4nda0s/IDA-NO-MCP";
+    license = lib.licenses.unfree;
     platforms = lib.platforms.all;
   };
 }

@@ -194,6 +194,7 @@ stdenv.mkDerivation {
     description = "Lanxin Instant Messenger";
     homepage = "https://www.lanxin.cn/";
     license = licenses.unfree;
+    sourceProvenance = [ sourceTypes.binaryNativeCode ];
     platforms = [ "x86_64-linux" ];
     mainProgram = "lanxin";
     maintainers = with maintainers; [ qrzbing ];
