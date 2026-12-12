@@ -4,7 +4,7 @@ set -euo pipefail
 # Custom updater for lanxin (queries official Lanxin upgrade API).
 # Contract:
 #   --check   Read-only check; prints JSON {current, latest, has_update, notes}
-#   (default) Applies update in place to pkgs/lanxin/default.nix if outdated
+#   (default) Applies update in place to default.nix if outdated
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 PKG_FILE="$SCRIPT_DIR/default.nix"
@@ -166,7 +166,7 @@ updated = updated.replace(f'url = "{current_url}";', f'url = "{new_url}";', 1)
 updated = updated.replace(f'hash = "{current_hash}";', f'hash = "{sri_hash}";', 1)
 
 if updated == content:
-    sys.exit("Failed to apply replacements to pkgs/lanxin/default.nix")
+    sys.exit(f"Failed to apply replacements to {pkg_file}")
 
 with open(pkg_file, "w", encoding="utf-8") as f:
     f.write(updated)

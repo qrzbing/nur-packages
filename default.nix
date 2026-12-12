@@ -19,31 +19,41 @@ in
   nixosModules = import ./nixos-modules; # NixOS modules
   overlays = import ./overlays; # nixpkgs overlays
 
-  ast-grep-skills = pkgs.callPackage ./pkgs/ast-grep-skills { };
-  audiveris = pkgs.callPackage ./pkgs/audiveris { };
-  burpsuite-mcp-proxy = pkgs.callPackage ./pkgs/burpsuite-mcp-proxy { };
-  ida-no-mcp = pkgs.callPackage ./pkgs/ida-no-mcp { };
-  lanxin = pkgs.callPackage ./pkgs/lanxin { };
-  mattpocock-skills = pkgs.callPackage ./pkgs/mattpocock-skills { };
-  musescore = pkgs.callPackage ./pkgs/musescore { };
-  opentrace = pkgs.callPackage ./pkgs/opentrace {
+  # AI skills, MCP servers, and agent tooling
+  qrzAi = pkgs.lib.recurseIntoAttrs {
+    ast-grep-skills = pkgs.callPackage ./pkgs/qrz-ai/ast-grep-skills { };
+    burpsuite-mcp-proxy = pkgs.callPackage ./pkgs/qrz-ai/burpsuite-mcp-proxy { };
+    ida-no-mcp = pkgs.callPackage ./pkgs/qrz-ai/ida-no-mcp { };
+    mattpocock-skills = pkgs.callPackage ./pkgs/qrz-ai/mattpocock-skills { };
+    ponytail-skills = pkgs.callPackage ./pkgs/qrz-ai/ponytail-skills { };
+    reverse-skills = pkgs.callPackage ./pkgs/qrz-ai/reverse-skills { };
+    vmware-mcp = pkgs.callPackage ./pkgs/qrz-ai/vmware-mcp { };
+  };
+
+  # Customized overrides of packages that already exist in nixpkgs
+  qrzCustomized = pkgs.lib.recurseIntoAttrs {
+    musescore = pkgs.callPackage ./pkgs/qrz-customized/musescore { };
+    paseo = pkgs.callPackage ./pkgs/qrz-customized/paseo { };
+  };
+
+  # Uncategorized packages (exposed flat at top-level)
+  audiveris = pkgs.callPackage ./pkgs/uncategorized/audiveris { };
+  lanxin = pkgs.callPackage ./pkgs/uncategorized/lanxin { };
+  opentrace = pkgs.callPackage ./pkgs/uncategorized/opentrace {
     source = sources.opentrace;
   };
-  paseo = pkgs.callPackage ./pkgs/paseo { };
-  ponytail-skills = pkgs.callPackage ./pkgs/ponytail-skills { };
-  quartz = pkgs.callPackage ./pkgs/quartz { };
-  qylock = pkgs.callPackage ./pkgs/qylock { };
-  reverse-skills = pkgs.callPackage ./pkgs/reverse-skills { };
-  sam-toki-mouse-cursors = pkgs.callPackage ./pkgs/sam-toki-mouse-cursors {
+  quartz = pkgs.callPackage ./pkgs/uncategorized/quartz { };
+  qylock = pkgs.callPackage ./pkgs/uncategorized/qylock { };
+  sam-toki-mouse-cursors = pkgs.callPackage ./pkgs/uncategorized/sam-toki-mouse-cursors {
     source = sources.sam-toki-mouse-cursors;
   };
-  star-rail-grub-theme-firefly-cn = pkgs.callPackage ./pkgs/star-rail-grub-theme-firefly-cn {
-    source = sources.star-rail-grub-theme-firefly-cn;
-  };
-  tiny-dlna = pkgs.callPackage ./pkgs/tiny-dlna { };
-  vmware-mcp = pkgs.callPackage ./pkgs/vmware-mcp { };
-  winc = pkgs.callPackage ./pkgs/winc {
+  star-rail-grub-theme-firefly-cn =
+    pkgs.callPackage ./pkgs/uncategorized/star-rail-grub-theme-firefly-cn
+      {
+        source = sources.star-rail-grub-theme-firefly-cn;
+      };
+  tiny-dlna = pkgs.callPackage ./pkgs/uncategorized/tiny-dlna { };
+  winc = pkgs.callPackage ./pkgs/uncategorized/winc {
     source = sources.winc;
   };
-  # ...
 }

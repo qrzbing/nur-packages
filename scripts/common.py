@@ -82,28 +82,42 @@ let
   set = import {EVAL_NIX} {{}};
   isReserved = n: n == "lib" || n == "overlays" || n == "nixosModules";
   isDrv = v: builtins.isAttrs v && (v.type or null) == "derivation";
-  names = builtins.filter (n: !isReserved n && isDrv set.${{n}}) (builtins.attrNames set);
+  shouldRecurse = v: builtins.isAttrs v && (v.recurseForDerivations or false);
+  collect = prefix: attrs:
+    builtins.concatLists (map (n:
+      let
+        v = attrs.${{n}};
+        attrPath = if prefix == "" then n else "${{prefix}}.${{n}}";
+      in
+      if prefix == "" && isReserved n then [ ]
+      else if isDrv v then
+        let
+          verPos = builtins.unsafeGetAttrPos "version" v;
+          metaPos = v.meta.position or null;
+          posFile =
+            if verPos != null then verPos.file
+            else if metaPos != null then builtins.head (builtins.split ":" metaPos)
+            else null;
+        in [
+          {{
+            name = attrPath;
+            value = {{
+              pname = v.pname or n;
+              version = v.version or "";
+              mainProgram = v.meta.mainProgram or null;
+              skipUpdate = v.passthru.skipUpdate or false;
+              nixUpdateArgs = v.passthru.nixUpdateArgs or [];
+              posFile = posFile;
+            }};
+          }}
+        ]
+      else if shouldRecurse v then
+        collect attrPath v
+      else
+        [ ]
+    ) (builtins.attrNames attrs));
 in
-builtins.listToAttrs (map (n:
-  let
-    p = set.${{n}};
-    verPos = builtins.unsafeGetAttrPos "version" p;
-    metaPos = p.meta.position or null;
-    posFile =
-      if verPos != null then verPos.file
-      else if metaPos != null then builtins.head (builtins.split ":" metaPos)
-      else null;
-  in {{
-    name = n;
-    value = {{
-      pname = p.pname or n;
-      version = p.version or "";
-      mainProgram = p.meta.mainProgram or null;
-      skipUpdate = p.passthru.skipUpdate or false;
-      nixUpdateArgs = p.passthru.nixUpdateArgs or [];
-      posFile = posFile;
-    }};
-  }}) names)
+builtins.listToAttrs (collect "" set)
 """
     res = subprocess.run(
         ["nix-instantiate", "--eval", "--strict", "--json", "--expr", expr],
@@ -124,12 +138,35 @@ def load_nvfetcher_names() -> set[str]:
     return {k for k, v in data.items() if isinstance(v, dict)}
 
 
-def find_custom_script(pkg_name: str) -> Path | None:
-    pkg_dir = REPO_ROOT / "pkgs" / pkg_name
-    for filename in ("update.sh", "update.py"):
-        candidate = pkg_dir / filename
-        if candidate.is_file() and os.access(candidate, os.X_OK):
-            return candidate
+def find_custom_script(pkg_name: str, pos_file: str | None = None) -> Path | None:
+    candidate_dirs: list[Path] = []
+    pkgs_root = (REPO_ROOT / "pkgs").resolve()
+    if pos_file:
+        pos_dir = Path(pos_file).resolve().parent
+        try:
+            pos_dir.relative_to(pkgs_root)
+        except ValueError:
+            pass
+        else:
+            candidate_dirs.append(pos_dir)
+
+    leaf = pkg_name.rsplit(".", 1)[-1]
+    candidate_dirs.append(REPO_ROOT / "pkgs" / leaf)
+    if pkgs_root.is_dir():
+        for category_dir in sorted(pkgs_root.iterdir()):
+            if category_dir.is_dir():
+                candidate_dirs.append(category_dir / leaf)
+
+    seen: set[Path] = set()
+    for pkg_dir in candidate_dirs:
+        resolved = pkg_dir.resolve()
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        for filename in ("update.sh", "update.py"):
+            candidate = pkg_dir / filename
+            if candidate.is_file() and os.access(candidate, os.X_OK):
+                return candidate
     return None
 
 
@@ -144,7 +181,7 @@ def discover_packages() -> dict[str, PackageInfo]:
     for name in sorted(meta_map.keys()):
         meta = meta_map[name]
         in_nvfetcher = name in nvfetcher_names
-        custom_script = find_custom_script(name)
+        custom_script = find_custom_script(name, meta.get("posFile"))
         skip = bool(meta.get("skipUpdate"))
 
         if skip:

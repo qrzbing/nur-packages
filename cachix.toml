@@ -2,9 +2,9 @@ cache = "honkai"
 
 packages = [
   "audiveris",
-  "burpsuite-mcp-proxy",
-  "musescore",
-  "paseo",
+  "qrzAi.burpsuite-mcp-proxy",
+  "qrzCustomized.musescore",
+  "qrzCustomized.paseo",
   "quartz",
   "sam-toki-mouse-cursors",
   "tiny-dlna",

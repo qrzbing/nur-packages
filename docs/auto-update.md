@@ -4,7 +4,7 @@
 
 ## 核心原则
 
-1. **单包单一主权**：每个包只归属 `nvfetcher`、`nix-update` 或自定义 `pkgs/<pkg>/update.sh` 三条通道之一，由 [scripts/common.py](../scripts/common.py) 自动发现并强制校验。
+1. **单包单一主权**：每个包只归属 `nvfetcher`、`nix-update` 或自定义 `pkgs/<category>/<pkg>/update.sh` 三条通道之一，由 [scripts/common.py](../scripts/common.py) 自动发现并强制校验。
 2. **原子提交、直推 `main`**：每个包的更新或修复单独一个 commit（仿 nixpkgs 风格），验证通过即推送到 `origin/main`，绝不把多个包的更新混在同一个 commit 中。
 3. **验证只保“更新正常”**：以 `./scripts/verify-pkg` 为准（求值、`ci.nix` 校验、`nix-build` 及已有 `doInstallCheck`、基础产物与入口自检），不为单个软件额外编写重型功能测试。
 4. **能修深究、修不好干净跳过**：常规故障直接修，复杂故障深入研究后修；禁止删测试或掩盖缺库来凑通过；确认修不好时必须完全还原该包改动并跳过，绝不阻塞其余包。
@@ -49,8 +49,16 @@
             set = import ./scripts/eval-pkgs.nix {};
             isReserved = n: n == "lib" || n == "overlays" || n == "nixosModules";
             isDrv = v: builtins.isAttrs v && (v.type or null) == "derivation";
-            names = builtins.filter (n: !isReserved n && isDrv set.${n}) (builtins.attrNames set);
-          in builtins.map (n: set.${n}.drvPath) names
+            shouldRecurse = v: builtins.isAttrs v && (v.recurseForDerivations or false);
+            collect = prefix: attrs:
+              builtins.concatLists (map (n:
+                let v = attrs.${n}; in
+                if prefix == "" && isReserved n then []
+                else if isDrv v then [ v.drvPath ]
+                else if shouldRecurse v then collect "${prefix}.${n}" v
+                else []
+              ) (builtins.attrNames attrs));
+          in collect "" set
         ' >/dev/null
         nix-instantiate --eval --strict --expr '
           let
@@ -101,7 +109,7 @@
 #### 情况 B：`errors` 中的包 `<pkg>`（检查更新失败）
 
 1. 查看报错日志，定位是临时网络/限流问题，还是上游页面/API/仓库路径变更。
-2. 如属上游接口改版：深入排查官方最新下载页/API，修复 `pkgs/<pkg>/update.sh` 或 `nvfetcher.toml` 后重新运行 `./scripts/check-updates <pkg>`。
+2. 如属上游接口改版：深入排查官方最新下载页/API，修复 `pkgs/<category>/<pkg>/update.sh` 或 `nvfetcher.toml` 后重新运行 `./scripts/check-updates <pkg>`。
    - **安全红线**：只信任该包官方声明的域名/仓库，严禁改用第三方镜像站或来历不明的下载链接。
 3. 若仅修复了检查脚本且当前无新版本：单独提交修复（如 `<pkg>: fix update script`）；若修复后发现新版本，先提交检查脚本修复，再走情况 A 完成版本更新与提交。
 
@@ -133,12 +141,12 @@
 
 - **`nvfetcher` 通道包**：
   ```bash
-  git add _sources/generated.nix _sources/generated.json pkgs/<pkg>/
+  git add _sources/generated.nix _sources/generated.json pkgs/<category>/<pkg>/
   # 若同时改了 nvfetcher.toml 则一并 git add nvfetcher.toml
   ```
 - **`nix-update` / 自定义脚本通道包**：
   ```bash
-  git add pkgs/<pkg>/
+  git add pkgs/<category>/<pkg>/
   # 若同时改了 default.nix 则一并 git add default.nix
   ```
 
@@ -212,13 +220,13 @@ git push origin HEAD:main
    - 运行 `./scripts/update-pkg <pkg>` 生成 `_sources/generated.{nix,json}`；
    - 在 [default.nix](../default.nix) 传入 `source = sources.<pkg>;`，在包内使用 `inherit (source) pname version src;`。
 2. **`nix-update` 通道**（适合标准 GitHub/PyPI/Cargo/Go/npm 源码包，**默认通道**）：
-   - 直接按常规 nixpkgs 风格写 `pkgs/<pkg>/default.nix` 即可，无需额外配置；
+   - 直接按常规 nixpkgs 风格写 `pkgs/<category>/<pkg>/default.nix` 即可，无需额外配置；
    - 如需传额外参数给 `nix-update`（例如 `--use-github-releases`、`--version=branch`、`--version-regex`），在包里设置：
      ```nix
      passthru.nixUpdateArgs = [ "--use-github-releases" ];
      ```
 3. **自定义脚本通道**（适合闭源软件抓官网 API、或需要同步改额外字段/Gradle `deps.json` 的包）：
-   - 新建可执行文件 `pkgs/<pkg>/update.sh`（或 `update.py`），遵循统一契约：
+   - 新建可执行文件 `pkgs/<category>/<pkg>/update.sh`（或 `update.py`），遵循统一契约：
      - `--check`：只读检查，stdout 打印单行 JSON `{"current": "...", "latest": "...", "has_update": true/false, "notes": "..."}`；
      - `--apply`（或无参数）：有更新时原地修改包文件，不执行 `git commit`。
 4. **临时跳过自动更新**：
