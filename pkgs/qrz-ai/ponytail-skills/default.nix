@@ -6,13 +6,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "ponytail-skills";
-  version = "5.3.3-unstable-2026-12-11";
+  version = "5.4.0-unstable-2026-12-12";
 
   src = fetchFromGitHub {
     owner = "DietrichGebert";
     repo = "ponytail";
-    rev = "14f133a35df6c6e629faaec19135c0aa79d05665";
-    hash = "sha256-d1sCTXWlJdKwUk5BwWA9oWDKb+MFMjPcEmYw3LActIA=";
+    rev = "4b36f09c2754e7663f93afe1ee8b79b684e59356";
+    hash = "sha256-kNRJM+H0I8UQxFu32lFKUZIgwU7jwZzi5vlVH7XzuAg=";
   };
 
   dontBuild = true;
