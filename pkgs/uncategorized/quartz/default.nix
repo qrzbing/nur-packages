@@ -110,7 +110,7 @@ export const cacheFile = path.join(cacheDir, "transpiled-build.mjs")' \
     substituteInPlace quartz/util/path.ts \
       --replace-fail \
         'export const QUARTZ = "quartz"' \
-        'export const QUARTZ = process.env.QUARTZ_HOME ? `''${process.env.QUARTZ_HOME}/quartz` : "quartz"'
+        'export const QUARTZ = /* @__PURE__ */ (() => typeof process !== "undefined" && process.env?.QUARTZ_HOME ? `''${process.env.QUARTZ_HOME}/quartz` : "quartz")()'
 
     substituteInPlace quartz/processors/parse.ts \
       --replace-fail \
