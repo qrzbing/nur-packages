@@ -6,13 +6,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "mattpocock-skills";
-  version = "1.3.2-unstable-2026-12-13";
+  version = "1.3.2-unstable-2026-12-14";
 
   src = fetchFromGitHub {
     owner = "mattpocock";
     repo = "skills";
-    rev = "7dd7987c1ed67ba8703b93955830fc755546ec21";
-    hash = "sha256-XdcE8AtB1Dfo+TeKo3cHxEHLbrZ8tkifE7/4ZStBIWo=";
+    rev = "665a2d04a818b88e57e5f535f958794134857c25";
+    hash = "sha256-XxZJxw/ZTwsyE2tGZcrIAKC0RB3VWcmFxRe2nCW5Bro=";
   };
 
   dontBuild = true;
