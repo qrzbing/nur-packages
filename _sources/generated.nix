@@ -32,10 +32,10 @@
   };
   winc = {
     pname = "winc";
-    version = "0.2.991";
+    version = "0.3.601";
     src = fetchurl {
-      url = "https://github.com/DEEIX-AI/Winc/releases/download/v0.2.991/Winc-0.2.991-linux-x64.deb";
-      sha256 = "sha256-zh6d4JptBTSJqJL70vAStBwF1st7H2yYQRSVKUlp+Kg=";
+      url = "https://github.com/DEEIX-AI/Winc/releases/download/v0.3.601/Winc-0.3.601-linux-x64.deb";
+      sha256 = "sha256-oAX6JHtSu66C09Kv7ASU4MYLLYORWouY6mrJvEKnrx8=";
     };
   };
 }
