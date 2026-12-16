@@ -62,7 +62,7 @@ nix.settings = {
 | `Unfree` | `qrzAi.ast-grep-skills` | [ast-grep-skills](https://github.com/ast-grep/agent-skill) | 0-unstable-2026-12-10 | Agent skills for ast-grep |
 |  | `qrzAi.burpsuite-mcp-proxy` | [burpsuite-mcp-proxy](https://github.com/PortSwigger/mcp-proxy) | 1.0.0-unstable-2026-11-03 | Burp MCP SSE-to-stdio proxy |
 | `Unfree` | `qrzAi.ida-no-mcp` | [ida-no-mcp](https://github.com/P4nda0s/IDA-NO-MCP) | 0-unstable-2026-07-26 | IDA Pro export plugin and AI reverse-engineering instructions without MCP |
-|  | `qrzAi.mattpocock-skills` | [mattpocock-skills](https://github.com/mattpocock/skills) | 1.3.2-unstable-2026-12-15 | Matt Pocock's agent skills collection |
+|  | `qrzAi.mattpocock-skills` | [mattpocock-skills](https://github.com/mattpocock/skills) | 1.3.2-unstable-2026-12-16 | Matt Pocock's agent skills collection |
 |  | `qrzAi.ponytail-skills` | [ponytail-skills](https://github.com/DietrichGebert/ponytail) | 5.4.0-unstable-2026-12-14 | Ponytail lazy senior dev agent skills |
 | `Unfree` | `qrzAi.reverse-skills` | [reverse-skills](https://github.com/P4nda0s/reverse-skills) | 0-unstable-2026-05-06 | Reverse engineering agent skills collection |
 |  | `qrzAi.vmware-mcp` | [vmware-mcp](https://github.com/ZacharyZcR/vmware-mcp) | 0-unstable-2026-01-15 | MCP server for controlling VMware Workstation Pro |
