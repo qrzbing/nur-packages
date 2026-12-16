@@ -85,8 +85,8 @@
 ```
 
 返回字段包含 `outdated`、`up_to_date`、`skipped`、`errors`：
-- 若 `outdated` 和 `errors` **均为空**且第 1 步 `flake.lock` **无变化**（且无失败）：直接输出最终报告结束，不再做无谓构建。
-- 若 `outdated` 和 `errors` **均为空**但 `flake_lock_updated = true`：直接跳到第 5 步刷新 Cachix 白名单缓存后输出报告。
+- 若 `outdated` 和 `errors` **均为空**且第 1 步 `flake.lock` **无变化**（且无失败）：检查 `./scripts/update-readme --check` 若已同步则直接输出最终报告结束（否则按第 5 步同步 `README.md` 后结束），不再做无谓构建。
+- 若 `outdated` 和 `errors` **均为空**但 `flake_lock_updated = true`：先按第 5 步确认 `README.md` 已同步，再跳到第 6 步刷新 Cachix 白名单缓存后输出报告。
 - 否则按包名顺序**逐包处理** `outdated` 和 `errors`，处理完一个（提交推送或彻底回滚）再进入下一个。
 
 ### 3. 单包更新、验证与排错闭环
@@ -175,7 +175,27 @@ git push origin HEAD:main
 - 若不在白名单中，脚本会自动跳过并返回 `0`；
 - 若推送因网络或凭证失败，**不要回滚**刚才已推送的 git commit，在报告中记录失败原因后继续下一个包。
 
-### 5. `flake.lock` 更新后的白名单缓存刷新
+### 5. 更新 `README.md` 包表格
+
+所有单包更新处理完成后，运行自动生成脚本同步 [README.md](../README.md) 中的 Package 表格：
+
+```bash
+./scripts/update-readme
+```
+
+若 `git diff --quiet README.md` 显示有变更，则单独提交并推送：
+
+```bash
+git add README.md
+git commit -m "docs: update README package table"
+git fetch origin
+git rebase origin/main
+# 若 rebase 合入了远端新提交，重新生成并校验表格确保与最新基线一致
+./scripts/update-readme --check || (./scripts/update-readme && git add README.md && git commit --amend --no-edit)
+git push origin HEAD:main
+```
+
+### 6. `flake.lock` 更新后的白名单缓存刷新
 
 若第 1 步提交并推送了新的 `flake.lock`（`flake_lock_updated = true`），在全部单包更新处理结束后执行一次全量白名单推送：
 
@@ -186,7 +206,7 @@ git push origin HEAD:main
 - 该命令会按新 `flake.lock` 逐一构建并推送 [cachix.toml](../cachix.toml) 中的全部白名单包（第 4 步已经推送过的新版本包会直接命中本地 store 且被 Cachix 自动跳过）；
 - 单个包构建或推送失败不会中断其余包，失败项如实写入最终报告即可。
 
-### 6. 最终汇报格式
+### 7. 最终汇报格式
 
 每次定时执行结束时，输出一份简洁清晰的中文报告：
 

@@ -15,3 +15,6 @@ verify-pkg package:
 
 push-cachix *args:
     ./scripts/push-cachix {{args}}
+
+update-readme *args:
+    ./scripts/update-readme {{args}}
