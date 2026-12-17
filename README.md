@@ -51,7 +51,7 @@ nix.settings = {
 | `Unfree` | `sam-toki-mouse-cursors` | [sam-toki-mouse-cursors](https://github.com/SamToki/Sam-Toki-Mouse-Cursors) | 10.01 | Sam Toki's mouse cursor themes for XCursor and Hyprcursor |
 |  | `star-rail-grub-theme-firefly-cn` | [star-rail-grub-theme-firefly-cn](https://github.com/voidlhf/StarRailGrubThemes) | 20261121-044459 | Honkai: Star Rail Firefly (CN) GRUB2 theme |
 |  | `tiny-dlna` | [tiny-dlna](https://github.com/mitnk/tiny-dlna) | 0-unstable-2026-11-30 | Tiny DLNA sender and receiver |
-| `x86_64-linux` | `winc` | [winc](https://github.com/DEEIX-AI/Winc) | 0.3.601 | Desktop code and text editor built with Rust and its own rendering engine |
+|  | `winc` | [winc](https://github.com/DEEIX-AI/Winc) | 0.3.601 | Desktop code and text editor built with Rust and its own rendering engine |
 </details>
 
 <details open>

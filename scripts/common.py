@@ -29,6 +29,7 @@ class PackageInfo:
     main_program: str | None = None
     skip_update: bool = False
     nix_update_args: list[str] = field(default_factory=list)
+    nvfetcher_sources: list[str] = field(default_factory=list)
     pos_file: str | None = None
     custom_script: Path | None = None
 
@@ -107,6 +108,7 @@ let
               mainProgram = v.meta.mainProgram or null;
               skipUpdate = v.passthru.skipUpdate or false;
               nixUpdateArgs = v.passthru.nixUpdateArgs or [];
+              nvfetcherSources = v.passthru.nvfetcherSources or [];
               posFile = posFile;
             }};
           }}
@@ -180,7 +182,19 @@ def discover_packages() -> dict[str, PackageInfo]:
 
     for name in sorted(meta_map.keys()):
         meta = meta_map[name]
-        in_nvfetcher = name in nvfetcher_names
+        declared_nvfetcher = list(meta.get("nvfetcherSources") or [])
+        if declared_nvfetcher:
+            missing = [s for s in declared_nvfetcher if s not in nvfetcher_names]
+            if missing:
+                raise RuntimeError(
+                    f"{name}: missing nvfetcher.toml section(s): {', '.join(missing)}"
+                )
+            pkg_nvfetcher = declared_nvfetcher
+        elif name in nvfetcher_names:
+            pkg_nvfetcher = [name]
+        else:
+            pkg_nvfetcher = []
+        in_nvfetcher = bool(pkg_nvfetcher)
         custom_script = find_custom_script(name, meta.get("posFile"))
         skip = bool(meta.get("skipUpdate"))
 
@@ -206,6 +220,7 @@ def discover_packages() -> dict[str, PackageInfo]:
             main_program=meta.get("mainProgram"),
             skip_update=skip,
             nix_update_args=list(meta.get("nixUpdateArgs") or []),
+            nvfetcher_sources=pkg_nvfetcher,
             pos_file=meta.get("posFile"),
             custom_script=custom_script,
         )

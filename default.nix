@@ -54,6 +54,9 @@ in
       };
   tiny-dlna = pkgs.callPackage ./pkgs/uncategorized/tiny-dlna { };
   winc = pkgs.callPackage ./pkgs/uncategorized/winc {
-    source = sources.winc;
+    sources = {
+      x86_64-linux = sources.winc-x86_64-linux;
+      aarch64-linux = sources.winc-aarch64-linux;
+    };
   };
 }

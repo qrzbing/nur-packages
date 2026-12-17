@@ -30,8 +30,16 @@
       sha256 = "sha256-YPpxLB/Nr+rBUUHG7+uhIK6S1iO4qvgTm0afo9b3vEQ=";
     };
   };
-  winc = {
-    pname = "winc";
+  winc-aarch64-linux = {
+    pname = "winc-aarch64-linux";
+    version = "0.3.601";
+    src = fetchurl {
+      url = "https://github.com/DEEIX-AI/Winc/releases/download/v0.3.601/Winc-0.3.601-linux-arm64.deb";
+      sha256 = "sha256-6mgboEkuGvwYRV2iQxC4PFuEEIPgZhdlCfSCZgM+e3o=";
+    };
+  };
+  winc-x86_64-linux = {
+    pname = "winc-x86_64-linux";
     version = "0.3.601";
     src = fetchurl {
       url = "https://github.com/DEEIX-AI/Winc/releases/download/v0.3.601/Winc-0.3.601-linux-x64.deb";

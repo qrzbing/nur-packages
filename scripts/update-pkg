@@ -65,7 +65,7 @@ def main() -> int:
                 "-o",
                 str(SOURCES_DIR),
                 "-f",
-                f"^{re.escape(pkg.name)}$",
+                "^(" + "|".join(re.escape(s) for s in pkg.nvfetcher_sources) + ")$",
             ]
             keyfile = make_nvfetcher_keyfile(Path(tmp))
             if keyfile is not None:

@@ -44,11 +44,26 @@
         },
         "version": "20261121-044459"
     },
-    "winc": {
+    "winc-aarch64-linux": {
         "cargoLock": null,
         "date": null,
         "extract": null,
-        "name": "winc",
+        "name": "winc-aarch64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-6mgboEkuGvwYRV2iQxC4PFuEEIPgZhdlCfSCZgM+e3o=",
+            "type": "url",
+            "url": "https://github.com/DEEIX-AI/Winc/releases/download/v0.3.601/Winc-0.3.601-linux-arm64.deb"
+        },
+        "version": "0.3.601"
+    },
+    "winc-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "winc-x86_64-linux",
         "passthru": null,
         "pinned": false,
         "src": {

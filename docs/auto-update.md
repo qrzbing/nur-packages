@@ -236,7 +236,7 @@ git push origin HEAD:main
 往仓库迁移新散包时，只需将包加入 [default.nix](../default.nix)，再按类型选一条通道（**不要把同一个包同时放进两条通道**）：
 
 1. **`nvfetcher` 通道**（适合预编译二进制、AppImage、主题/字体/图标等资源包）：
-   - 在 [nvfetcher.toml](../nvfetcher.toml) 新增 `[<pkg>]` 段（段名必须与 `default.nix` 里的属性名一致）；
+   - 在 [nvfetcher.toml](../nvfetcher.toml) 新增 `[<pkg>]` 段（段名默认与 `default.nix` 里的属性名一致；多架构等需关联多个段时，在包内设置 `passthru.nvfetcherSources = [ "<pkg>-x86_64-linux" "<pkg>-aarch64-linux" ];`）；
    - 运行 `./scripts/update-pkg <pkg>` 生成 `_sources/generated.{nix,json}`；
    - 在 [default.nix](../default.nix) 传入 `source = sources.<pkg>;`，在包内使用 `inherit (source) pname version src;`。
 2. **`nix-update` 通道**（适合标准 GitHub/PyPI/Cargo/Go/npm 源码包，**默认通道**）：

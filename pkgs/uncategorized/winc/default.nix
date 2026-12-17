@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  source,
+  sources,
   dpkg,
   autoPatchelfHook,
   makeWrapper,
@@ -18,8 +18,16 @@
   xdg-utils,
 }:
 
+let
+  source =
+    sources.${stdenv.hostPlatform.system}
+      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+in
 stdenv.mkDerivation (finalAttrs: {
-  inherit (source) pname version src;
+  pname = "winc";
+  # Keep version evaluable on unsupported systems so check-meta formats its error cleanly.
+  version = (sources.${stdenv.hostPlatform.system} or sources.x86_64-linux).version;
+  inherit (source) src;
 
   nativeBuildInputs = [
     dpkg
@@ -70,12 +78,14 @@ stdenv.mkDerivation (finalAttrs: {
       }"
   '';
 
+  passthru.nvfetcherSources = lib.mapAttrsToList (_: s: s.pname) sources;
+
   meta = {
     description = "Desktop code and text editor built with Rust and its own rendering engine";
     homepage = "https://github.com/DEEIX-AI/Winc";
     changelog = "https://github.com/DEEIX-AI/Winc/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl3Plus;
-    platforms = [ "x86_64-linux" ];
+    platforms = lib.attrNames sources;
     mainProgram = "winc";
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
   };
