@@ -38,6 +38,7 @@ in
 
   # Uncategorized packages (exposed flat at top-level)
   audiveris = pkgs.callPackage ./pkgs/uncategorized/audiveris { };
+  ignis = pkgs.callPackage ./pkgs/uncategorized/ignis { };
   lanxin = pkgs.callPackage ./pkgs/uncategorized/lanxin { };
   opentrace = pkgs.callPackage ./pkgs/uncategorized/opentrace {
     source = sources.opentrace;
