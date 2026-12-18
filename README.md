@@ -39,11 +39,12 @@ nix.settings = {
 <!-- PACKAGES_TABLE_START -->
 
 <details open>
-<summary>Package set: (Uncategorized) (9 packages)</summary>
+<summary>Package set: (Uncategorized) (10 packages)</summary>
 
 | State | Path | Name | Version | Description |
 | ----- | ---- | ---- | ------- | ----------- |
 | `Unfree` `x86_64-linux` | `audiveris` | [audiveris](https://audiveris.github.io/audiveris/) | 5.11.0 | Open-source optical music recognition application |
+| `Unfree` | `ignis` | [ignis](https://github.com/Nystik-gh/ignis) | 0-unstable-2026-12-18 | Self-hosted browser-based Obsidian client without obsidian-headless |
 | `Unfree` `x86_64-linux` | `lanxin` | [lanxin](https://www.lanxin.cn/) | 9.10.0.113166 | Lanxin Instant Messenger |
 | `x86_64-linux` | `opentrace` | [opentrace](https://github.com/Archeb/opentrace) | 1.5.2 | Visualized network route tracing with NextTrace |
 | `x86_64-linux` | `quartz` | [quartz](https://quartz.jzhao.xyz) | 5.5.0 | Fast, batteries-included static-site generator for Markdown and Obsidian notes |
